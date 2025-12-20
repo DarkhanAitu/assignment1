@@ -12,31 +12,46 @@ public class Shape {
     }
 
     public void addPoint(Point point) {
-        points.add(point);
-    }
-
-    public double calculatePerimeter() {
-        double perimeter = 0;
-        for (int i = 0; i < points.size(); i++) {
-            Point cur = points.get(i);
-            Point next = points.get((i + 1) % points.size());
-            perimeter += cur.distance(next);
+        if (point != null) {
+            points.add(point);
         }
-        return perimeter;
     }
 
-    public double getAverageSide() {
-        return calculatePerimeter() / points.size();
+    private double sideLength(int index) {
+        Point current = points.get(index);
+        Point next = points.get((index + 1) % points.size());
+        return current.distanceTo(next);
     }
 
-    public double getLongestSide() {
+    public double getPerimeter() {
+        if (points.size() < 3) return 0;
+
+        double sum = 0;
+        for (int i = 0; i < points.size(); i++) {
+            sum += sideLength(i);
+        }
+        return sum;
+    }
+
+    public double findMaxSide() {
         double max = 0;
         for (int i = 0; i < points.size(); i++) {
-            Point cur = points.get(i);
-            Point next = points.get((i + 1) % points.size());
-            double d = cur.distance(next);
-            if (d > max) max = d;
+            double length = sideLength(i);
+            if (length > max) {
+                max = length;
+            }
         }
         return max;
+    }
+
+    public double calculateAverageSide() {
+        if (points.isEmpty()) return 0;
+        return getPerimeter() / points.size();
+    }
+
+    public void printAllPoints() {
+        for (Point p : points) {
+            System.out.println(p);
+        }
     }
 }
